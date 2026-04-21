@@ -1,23 +1,13 @@
+
 with customers as (
+SELECT * FROM {{ ref('stg_jaffle_shop_customers') }}
 
-    select
-        id as customer_id,
-        first_name,
-        last_name
-
-    from raw.jaffle_shop.customers
 
 ),
 
 orders as (
+SELECT * FROM {{ ref('stg_jaffle_shop_orders') }}
 
-    select
-        id as order_id,
-        user_id as customer_id,
-        order_date,
-        status
-
-    from raw.jaffle_shop.orders
 
 ),
 
